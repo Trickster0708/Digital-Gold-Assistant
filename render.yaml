@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: digital-gold-assistant
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: DEFAULT_GOLD_PRICE
+        value: "9800.0"
+      - key: MIN_PURCHASE_AMOUNT
+        value: "10.0"
+      - key: MAX_PURCHASE_AMOUNT
+        value: "10000000.0"
+      - key: DATABASE_URL
+        value: sqlite:///./gold.db
+      - key: DEBUG
+        value: "false"
+    disk:
+      name: gold-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
