@@ -68,6 +68,13 @@ app.include_router(sip.router)
 app.include_router(ledger.router)
 
 
+@app.get("/", include_in_schema=False)
+def root():
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse(url="/docs")
+
+
 @app.get("/health", response_model=HealthResponse, tags=["health"])
 def health():
     return HealthResponse(status="ok", gold_price=get_current_price())
+
