@@ -18,6 +18,25 @@ class MessageResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# User
+# ---------------------------------------------------------------------------
+
+class UserCreateRequest(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100, description="User name")
+    id: Optional[int] = Field(None, gt=0, description="Optional explicit User ID")
+
+
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+
+# ---------------------------------------------------------------------------
 # Chat
 # ---------------------------------------------------------------------------
 

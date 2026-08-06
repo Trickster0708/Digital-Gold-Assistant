@@ -126,7 +126,7 @@ class TestChatEndpointIntentHandling:
         assert resp.status_code == 200
         assert resp.json()["intent"] == "OUT_OF_SCOPE"
 
-    def test_chat_buy_gold_creates_purchase(self, client, monkeypatch):
+    def test_chat_buy_gold_redirects_to_buy(self, client, monkeypatch):
         async def mock_classify(msg):
             return Intent.BUY_GOLD, 5000.0, None
 
@@ -137,7 +137,10 @@ class TestChatEndpointIntentHandling:
         assert resp.status_code == 200
         data = resp.json()
         assert data["intent"] == "BUY_GOLD"
-        assert data["purchase_id"] is not None
+        assert data["purchase_id"] is None
+        assert data["data"]["action"] == "redirect_to_buy"
+        assert data["data"]["target_endpoint"] == "/buy"
+
 
     def test_chat_invalid_purchase_negative(self, client, monkeypatch):
         async def mock_classify(msg):

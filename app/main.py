@@ -19,7 +19,7 @@ from app.services.gold_price_service import get_current_price
 from app.schemas import HealthResponse
 from app.services.logger import log_info
 
-from app.routers import chat, purchase, sip, ledger
+from app.routers import chat, purchase, sip, ledger, user
 
 
 @asynccontextmanager
@@ -62,6 +62,7 @@ app.add_middleware(
 )
 
 # Register routers
+app.include_router(user.router)
 app.include_router(chat.router)
 app.include_router(purchase.router)
 app.include_router(sip.router)

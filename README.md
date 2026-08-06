@@ -74,6 +74,14 @@ Get a free Gemini API key at: https://aistudio.google.com/app/apikey
 
 ## API Endpoints
 
+### User Management
+
+```
+POST /users         (Create user, e.g. {"id": 2, "name": "User 2"} or {"name": "Alice"})
+GET  /users         (List/Search users: ?query=name&id=1&limit=100&offset=0)
+GET  /users/{id}    (Get user details by ID)
+```
+
 ### Chat
 
 ```
@@ -126,6 +134,11 @@ GET /health
 ## curl Examples
 
 ```bash
+# Create User 2
+curl -X POST http://localhost:8000/users \
+  -H "Content-Type: application/json" \
+  -d '{"id": 2, "name": "User 2"}'
+
 # Health check
 curl http://localhost:8000/health
 

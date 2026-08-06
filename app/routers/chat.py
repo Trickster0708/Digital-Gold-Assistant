@@ -99,27 +99,21 @@ async def chat(request: ChatRequest, db: Session = Depends(get_db)):
                 intent = Intent.INVALID_PURCHASE
                 reply = "Please specify a valid positive amount to purchase gold. For example: 'Buy gold worth ₹5000'."
             else:
-                request_id = str(uuid.uuid4())
                 price = get_current_price()
-                purchase, was_duplicate = execute_purchase(
-                    db=db,
-                    user_id=request.user_id,
-                    amount_rupees=amount,
-                    request_id=request_id,
+                approx_qty = amount / price
+                reply = (
+                    f"To purchase ₹{amount:.2f} of gold (approx {approx_qty:.4f}g at ₹{price:.2f}/gram), "
+                    f"please proceed to the direct purchase service endpoint `/buy`."
                 )
-                purchase_id = purchase.id
-                if was_duplicate:
-                    reply = "This purchase has already been processed."
-                else:
-                    reply = (
-                        f"✅ Successfully purchased {purchase.gold_quantity:.4f}g of gold "
-                        f"for ₹{purchase.amount_rupees:.2f} at ₹{purchase.gold_price:.2f}/gram."
-                    )
                 data = {
-                    "gold_quantity": purchase.gold_quantity,
-                    "amount": purchase.amount_rupees,
-                    "price_per_gram": purchase.gold_price,
+                    "action": "redirect_to_buy",
+                    "user_id": request.user_id,
+                    "amount_rupees": amount,
+                    "gold_price": price,
+                    "approx_gold_quantity": round(approx_qty, 4),
+                    "target_endpoint": "/buy",
                 }
+
 
         elif intent == Intent.CREATE_SIP:
             if amount is None or amount <= 0:
